@@ -13,11 +13,11 @@ Pipeline ETL con **PySpark** que une el catálogo de productos y fabricantes con
 
 | Integrante | Parte |
 |---|---|
-| Integrante 1 | Entorno Docker, sesión de Spark, descarga de datos |
-| Integrante 2 | Actividad 1: carga de las 3 tablas |
-| Integrante 3 | Actividad 2: joins encadenados |
-| Integrante 4 | Actividades 3 y 4: ranking y categorización |
-| Integrante 5 | Actividades 5 y 6: Parquet + SQL, conclusiones |
+| René Nicolas | Entorno Docker, sesión de Spark, descarga de datos |
+| Gustavo Adalid | Actividad 1: carga de las 3 tablas |
+| Betel Zurisadai | Actividad 2: joins encadenados |
+| Germán Eduardo | Actividades 3 y 4: ranking y categorización |
+| Jeshua Vera | Actividades 5 y 6: Parquet + SQL, conclusiones |
 
 ## Datos
 
@@ -34,8 +34,8 @@ Del repositorio del profesor [`josepgarcia/datos`](https://github.com/josepgarci
 Requisitos: **Docker Desktop** (Windows/Mac) o Docker + Docker Compose (Linux) y Git.
 
 ```bash
-git clone https://github.com/USUARIO/catalogo-ventas.git
-cd catalogo-ventas
+git clone https://github.com/reneacostalopez59-pixel/proyecto5-catalogo-ventas-spark.git
+cd proyecto5-catalogo-ventas-spark
 docker compose up -d
 ```
 
@@ -64,4 +64,10 @@ catalogo-ventas/
 
 ## Resultados
 
-*(Completar con los números del notebook ejecutado.)*
+Números del notebook ejecutado (841,147 ventas; el conteo no cambió después de los joins):
+
+- **Top 5 fabricantes por ingreso:** VanArsdel (213.31 M, 51.01 %), Natura (69.60 M, 16.64 %), Aliqui (43.76 M, 10.46 %), Currus (28.79 M, 6.89 %) y Pirum (28.61 M, 6.84 %).
+- **Categoría con más ingresos:** Urban, con 353.03 M (84.42 % del total).
+- **Alta vs Normal:** 333,617 ventas "Alta" (294.30 M de ingreso) y 507,530 "Normal" (123.88 M).
+- **País donde más vende cada fabricante:** Francia para 10 de los 14 fabricantes y Alemania para 4 (VanArsdel, Barba, Victoria y Salvus).
+- **Parquet:** 6.97 MB contra 38.84 MB del CSV de ventas.

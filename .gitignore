@@ -1,0 +1,10 @@
+# Datasets descargados y salidas generadas
+DATOS/
+SALIDA/
+*.parquet
+
+# Temporales de Jupyter y Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store

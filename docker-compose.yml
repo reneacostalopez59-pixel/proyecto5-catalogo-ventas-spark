@@ -1,0 +1,19 @@
+# Proyecto 5: Catálogo y Ventas — entorno Spark + Jupyter
+# Levanta un contenedor con Jupyter Lab y PySpark (Spark en modo local[*]).
+#   docker compose up -d        -> arranca el entorno
+#   http://localhost:8888       -> Jupyter (token: bigdata)
+#   http://localhost:4040       -> Spark UI (solo mientras la sesión de Spark esté activa)
+#   docker compose down         -> lo apaga
+
+services:
+  jupyter:
+    image: quay.io/jupyter/pyspark-notebook:latest   # Jupyter + Python + Java + Spark ya instalados
+    container_name: catalogo-ventas
+    ports:
+      - "8888:8888"   # Jupyter Lab
+      - "4040:4040"   # Spark UI (jobs, stages, planes de ejecución)
+    environment:
+      - JUPYTER_TOKEN=bigdata   # contraseña para entrar a Jupyter
+    volumes:
+      - ./:/home/jovyan/work    # la carpeta del repo aparece dentro del contenedor en /home/jovyan/work
+    restart: unless-stopped

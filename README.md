@@ -63,7 +63,7 @@ catalogo-ventas/
 `spark.read.csv` con `sep` distinto por fichero · `left join` encadenado con verificación de conteos · `groupBy/agg` · Window Functions (`rank`, participación %) · `when/otherwise` · escritura y lectura en **Parquet** · `createOrReplaceTempView` + `spark.sql` con `ROW_NUMBER() OVER (PARTITION BY ...)`.
 
 ## Resultados
-## Carga de las 3 tablas (Actividad 1)
+## Carga de las 3 tablas
 
 Cada archivo usa un separador distinto, así que cada uno se lee con su `sep`:
 
